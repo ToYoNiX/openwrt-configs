@@ -6,6 +6,7 @@ A collection of configurations, scripts, and firmware for running OpenWRT as a l
 
 ## Repo Structure
 ```
+├── disable-ipv6.sh              # Turns IPv6 off on the router and LAN
 ├── Installed Packages.txt       # Full list of packages baked into the firmware
 ├── luci-over-zerotier.sh        # Firewall rules to expose LuCI over Zerotier
 ├── openwrt-*-factory.bin        # Factory firmware (first-time flash from stock)
@@ -88,6 +89,12 @@ sh zerotier-config.sh <your_network_id>
 
 The script will configure Zerotier, set up the network interface, configure the firewall zones and forwarding rules, and reboot the router automatically.
 
+5. Run `disable-ipv6.sh` to disable IPv6. By default, the router advertises itself as an IPv6 DNS server to clients, causing them to bypass your LAN DNS (e.g. AdGuard Home). The router forwards those queries upstream, and its DNS rebind protection discards any answer that points to a private address, so local services fail intermittently.
+
+Since IPv6 is not needed, this script turns it off on the router and LAN. I kept IPv6 support in the image rather than removing it, so I can enable it later if needed.
+
+6. Reconnect any clients already on the network (toggle Wi-Fi or replug the cable) so they pick up the new settings. That's it.
+
 ---
 
 ## Resources
@@ -96,3 +103,4 @@ The script will configure Zerotier, set up the network interface, configure the 
 - [OpenWRT Hardware Table](https://openwrt.org/toh/start)
 - [Firmware Selector](https://firmware-selector.openwrt.org/)
 - [Zerotier OpenWRT Guide](https://openwrt.org/docs/guide-user/services/vpn/zerotier)
+
